@@ -1,4 +1,3 @@
-
 import cors from "cors";
 import express from "express";
 import contactRoutes from "./routes/contactRoutes.js";
@@ -8,31 +7,20 @@ import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 const app = express();
 
-const normalizeOrigin = (value) => {
-  if (!value) return null;
-
-  try {
-    return new URL(value).origin;
-  } catch {
-    return null;
-  }
-};
-
 const allowedOrigins = [
   "http://localhost:5173",
   "https://my-protfoliyo-1.onrender.com",
-  normalizeOrigin(process.env.CLIENT_URL),
+  process.env.CLIENT_URL,
 ].filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
-        return callback(null, true);
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
       }
-
-      console.error("Blocked CORS origin:", origin);
-      return callback(new Error("Not allowed by CORS"));
+      callback(new Error("Not allowed by CORS"));
     },
   })
 );
