@@ -163,7 +163,7 @@ const portfolio = {
       company: "Advisekraft Pvt. Ltd.",
       duration: "Jul 2026 – Dec 2026",
       type: "Night Shift",
-      current: true,
+      current: false,
       description:
         "Built a Real Estate CRM to manage leads, employees, sales teams, projects and properties from one role-based platform.",
       bullets: [
